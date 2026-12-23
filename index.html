@@ -160,6 +160,11 @@ section{scroll-margin-top:250px}
 .poster-panel .big{font-family:var(--serif);font-weight:560;font-size:clamp(38px,3.6vw,52px);line-height:1.05;letter-spacing:-.01em}
 .poster-panel .big span{display:block;font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:12px;color:rgba(255,255,255,.85)}
 .poster-panel .place{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.event-feature{display:block}
+.event-banner{display:block;background:#fff;padding:14px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(23,25,40,.35);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.event-banner img{width:100%;display:block}
+.event-banner:hover{transform:translateY(-6px);box-shadow:0 40px 70px -30px rgba(23,25,40,.45)}
+.event-feature .event-body{margin-top:44px;max-width:840px}
 .event-sub{font-family:var(--serif);font-style:italic;font-weight:500;font-size:22px;color:var(--navy);margin:16px 0 8px}
 .event-org{font-size:14px;color:var(--muted);margin-bottom:34px}
 .event-facts{border-top:1px solid var(--line);margin-bottom:38px}
@@ -363,19 +368,17 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.72)}
       </div>
     </div>
     <div style="border-top:1px solid var(--line);margin:88px 0"></div>
-    <div class="event-grid">
-      <a class="poster-panel reveal" href="https://www.apsscrm.org/index.html" target="_blank" aria-label="Asia Pacific Symposium on Stem Cells and Regenerative Medicine 2027">
-        <span class="kicker">APSSCRM 2027</span>
-        <span class="big">2–4<span>Apr 2027</span></span>
-        <span class="place">HKU · Hong Kong</span>
+    <div class="event-feature">
+      <a class="event-banner reveal" href="https://www.apsscrm.org/index.html" target="_blank" aria-label="Asia Pacific Symposium on Stem Cells and Regenerative Medicine 2027">
+        <img src="./Hong Kong Society for Developmental Biology_files/apsscrm-2027-banner.jpg" alt="Asia Pacific Symposium on Stem Cells and Regenerative Medicine — From Discovery to Therapy, 2–4 April 2027, The Grand Hall, Lee Shao Kee Lecture Centre, Centennial Campus, The University of Hong Kong">
       </a>
-      <div class="reveal" style="--d:.15s">
+      <div class="event-body reveal" style="--d:.15s">
         <p class="event-sub">Asia Pacific Symposium on Stem Cells and Regenerative Medicine: From Discovery to Therapy</p>
         <p class="event-org">In collaboration with ISSCR · Co-chaired by Prof. Kathy Cheah and Prof. Pengtao Liu</p>
         <p class="event-sub" style="font-size:16px;line-height:1.7;margin-bottom:30px">A follow-up to the ISSCR Annual Meeting 2025 in Hong Kong, bringing together stem cell researchers from across the Asia Pacific and beyond for plenary lectures, thematic sessions, posters and a special ISSCR session on public outreach and ethics.</p>
         <dl class="event-facts">
           <div><dt>Date</dt><dd><strong>2–4 April 2027</strong></dd></div>
-          <div><dt>Venue</dt><dd>Grand Hall, The University of Hong Kong</dd></div>
+          <div><dt>Venue</dt><dd>Grand Hall, Lee Shao Kee Lecture Centre, Centennial Campus, The University of Hong Kong</dd></div>
           <div><dt>Abstracts</dt><dd>Submit by <strong>15 January 2027</strong></dd></div>
           <div><dt>Registration</dt><dd>Presenter registration by <strong>26 February 2027</strong></dd></div>
         </dl>
