@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hong Kong Society for Developmental and Stem Cell Biology</title>
+<link rel="canonical" href="https://hksdscb.org.hk/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="lfuWEHurrjg00N1qhGdh7yrd0jua9pUJHpiy30L7eew">
+<meta name="description" content="The Hong Kong Society for Developmental and Stem Cell Biology (HKSDSCB) fosters the advancement of developmental biology, genetics and genomics and its relevance to regenerative medicine and human congenital birth defects">
+<meta name="keywords" content="Hong Kong Society for Developmental and Stem Cell Biology, HKSDSCB, Developmental biology, Stem cell biology, Regenerative medicine, Hong Kong">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,560;0,9..144,640;1,9..144,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root{
+  --paper:#f7f5f1;
+  --paper-deep:#efede7;
+  --white:#ffffff;
+  --ink:#171928;
+  --navy:#22295e;
+  --navy-deep:#14172e;
+  --muted:#666a7c;
+  --line:#e3e0d6;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.24,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--navy);color:#fff}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.container{max-width:1180px;margin:0 auto;padding:0 32px}
+section{scroll-margin-top:250px}
+
+/* ============ Type helpers ============ */
+.eyebrow{
+  font-size:22px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--navy);
+  display:inline-flex;align-items:center;gap:16px;
+}
+.eyebrow::before{content:"";width:48px;height:2px;background:var(--navy);display:inline-block}
+.section-title{
+  font-family:var(--serif);font-weight:560;
+  font-size:clamp(34px,4.4vw,54px);line-height:1.08;letter-spacing:-.01em;
+  color:var(--ink);
+}
+.lead{font-size:17.5px;color:#3c3f4f;max-width:56ch}
+
+/* ============ Buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  padding:16px 30px;border:1px solid var(--navy);cursor:pointer;
+  transition:transform .35s var(--ease),background .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease);
+}
+.btn-solid{background:var(--navy);color:#fff}
+.btn-solid:hover{background:var(--navy-deep);transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(34,41,94,.55)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--navy);border-color:#fff}
+.btn-light:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
+.text-link{
+  font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);
+  border-bottom:1px solid var(--navy);padding-bottom:3px;
+  transition:opacity .3s var(--ease);
+}
+.text-link:hover{opacity:.65}
+
+/* ============ Nav ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  padding:26px 0;
+  transition:background .45s var(--ease),padding .45s var(--ease),box-shadow .45s var(--ease);
+}
+.nav.scrolled{background:rgba(255,255,255,.94);padding:14px 0;box-shadow:0 1px 0 var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:26px}
+.brand img{width:300px;height:300px;border-radius:50%;object-fit:cover;box-shadow:0 24px 50px -22px rgba(10,12,30,.4);transition:width .55s var(--ease),height .55s var(--ease),transform .5s var(--ease)}
+.brand:hover img{transform:scale(1.02)}
+.nav.scrolled .brand img{width:200px;height:200px}
+.brand-name{font-size:26px;font-weight:700;letter-spacing:.14em;color:var(--ink);transition:font-size .45s var(--ease)}
+.nav.scrolled .brand-name{font-size:16px}
+.brand-name span{display:block;font-size:13px;font-weight:600;letter-spacing:.22em;color:var(--muted);margin-top:5px;transition:font-size .45s var(--ease)}
+.nav.scrolled .brand-name span{font-size:10px;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:34px;list-style:none}
+.nav-links a{
+  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  padding:6px 0;border-bottom:1px solid transparent;transition:color .3s var(--ease),border-color .3s var(--ease);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--navy);border-bottom-color:var(--navy)}
+.menu-btn{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:transform .3s var(--ease),opacity .3s}
+.nav.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav.open .menu-btn span:nth-child(2){opacity:0}
+.nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ Hero ============ */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--white)}
+.hero .container{position:relative;z-index:2;padding-top:390px;padding-bottom:130px}
+.hero h1{
+  font-family:var(--serif);font-weight:560;
+  font-size:clamp(38px,6vw,76px);line-height:1.05;letter-spacing:-.015em;
+  color:var(--ink);max-width:1000px;margin-bottom:30px;
+}
+.hero-tag{font-size:17px;line-height:1.75;color:#3c3f4f;max-width:540px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:42px}
+.hero-foot{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  border-top:1px solid var(--line);
+}
+.hero-foot .container{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 40px;
+  padding-top:20px;padding-bottom:20px;
+}
+.hero-foot span{
+  font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+}
+[data-fade]{animation:fadeUp 1s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ Sections ============ */
+.section{padding:112px 0}
+.section-alt{background:var(--paper-deep)}
+.section-head{margin-bottom:56px}
+.section-head .section-title{margin-top:18px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:start}
+.about-grid .lead{margin:26px 0 36px}
+.member-panel{background:var(--navy);color:#fff;padding:52px 48px;position:relative;overflow:hidden}
+.member-panel::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.16);
+}
+.member-panel h3{font-family:var(--serif);font-weight:560;font-size:clamp(30px,3vw,40px);line-height:1.12;margin-bottom:16px}
+.member-panel p{font-size:13.5px;color:rgba(255,255,255,.78);max-width:34ch;margin-bottom:32px}
+
+/* Featured event */
+.event-grid{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}
+.poster-wrap{display:block;position:relative;background:#fff;padding:14px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(23,25,40,.35);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.poster-wrap:hover{transform:translateY(-6px);box-shadow:0 40px 70px -30px rgba(23,25,40,.45)}
+.poster-panel{
+  display:flex;flex-direction:column;justify-content:center;gap:16px;
+  background:var(--navy);color:#fff;padding:64px 48px;
+  box-shadow:0 30px 60px -30px rgba(23,25,40,.35);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.poster-panel:hover{transform:translateY(-6px);box-shadow:0 40px 70px -30px rgba(23,25,40,.45)}
+.poster-panel .kicker{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.poster-panel .big{font-family:var(--serif);font-weight:560;font-size:clamp(38px,3.6vw,52px);line-height:1.05;letter-spacing:-.01em}
+.poster-panel .big span{display:block;font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:12px;color:rgba(255,255,255,.85)}
+.poster-panel .place{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.event-sub{font-family:var(--serif);font-style:italic;font-weight:500;font-size:22px;color:var(--navy);margin:16px 0 8px}
+.event-org{font-size:14px;color:var(--muted);margin-bottom:34px}
+.event-facts{border-top:1px solid var(--line);margin-bottom:38px}
+.event-facts div{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.event-facts dt{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.event-facts dd{font-size:15.5px;font-weight:500;color:var(--ink)}
+.event-facts dd strong{color:var(--navy)}
+.event-cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+
+/* Previous events */
+.past-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:44px}
+.past-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.past-grid figure{overflow:hidden}
+.past-grid .frame{overflow:hidden;background:#ddd}
+.past-grid img{width:100%;aspect-ratio:1000/580;object-fit:cover;transition:transform .8s var(--ease)}
+.past-grid figure:hover img{transform:scale(1.045)}
+.past-grid figcaption{font-size:12.5px;letter-spacing:.06em;color:var(--muted);margin-top:14px;text-transform:uppercase;font-weight:500}
+.past-list{list-style:none;border-top:1px solid var(--line);margin-bottom:56px}
+.past-list li{display:grid;grid-template-columns:170px 1fr auto;gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.past-list .when{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.past-list .what{font-family:var(--serif);font-weight:560;font-size:19px;line-height:1.35;color:var(--ink)}
+.past-list .where{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* Committee */
+.section-white{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.committee-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:52px 28px}
+.member{text-align:left;display:block}
+.member .ph{overflow:hidden;background:#eee}
+.member .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;transform:scale(1.01);transition:transform .8s var(--ease)}
+.member:hover .ph img{transform:scale(1.05)}
+.member h4{font-family:var(--serif);font-weight:560;font-size:20px;margin:18px 0 6px;color:var(--ink)}
+.member .role{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}
+.member .uni{font-size:13px;color:var(--muted);margin-top:5px}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:6fr 6fr;gap:72px;align-items:start}
+.address{font-size:16px;line-height:2.05;color:#3c3f4f;margin:30px 0 34px}
+.address strong{color:var(--ink)}
+.mail{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:3px}
+.mail:hover{opacity:.65}
+.map-frame{border:1px solid var(--line);padding:10px;background:#fff}
+.map-frame iframe{width:100%;height:430px;border:0;filter:grayscale(.85) contrast(1.03)}
+
+/* Footer */
+footer{background:var(--navy-deep);color:rgba(255,255,255,.72)}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:56px 0}
+.foot-brand{display:flex;align-items:center;gap:28px}
+.foot-brand img{width:200px;height:200px;border-radius:50%;object-fit:cover;flex:none}
+.foot-brand .name{font-family:var(--serif);font-size:19px;font-weight:560;color:#fff;line-height:1.3}
+.foot-brand .name span{display:block;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:4px}
+.foot-nav{display:flex;gap:30px;list-style:none;flex-wrap:wrap}
+.foot-nav a{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:color .3s}
+.foot-nav a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding:22px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot-bottom p{font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.5)}
+.foot-bottom p:last-child{text-transform:uppercase;letter-spacing:.2em;font-size:10.5px;font-weight:600}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.stagger>*{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.stagger>*:nth-child(1){transition-delay:.05s}
+.stagger>*:nth-child(2){transition-delay:.14s}
+.stagger>*:nth-child(3){transition-delay:.23s}
+.stagger>*:nth-child(4){transition-delay:.32s}
+.stagger>*:nth-child(5){transition-delay:.41s}
+.stagger>*:nth-child(6){transition-delay:.5s}
+.stagger>*:nth-child(7){transition-delay:.59s}
+.stagger.in>*{opacity:1;transform:translateY(0)}
+
+/* ============ Responsive ============ */
+@media (max-width:1024px){
+  .committee-grid{grid-template-columns:repeat(2,1fr);gap:44px 40px}
+  .about-grid,.event-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
+  .poster-wrap{max-width:520px}
+  .map-frame iframe{height:360px}
+}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:var(--paper);
+    flex-direction:column;align-items:flex-start;gap:0;padding:10px 32px 26px;
+    box-shadow:0 1px 0 var(--line);display:none;
+  }
+  .nav.open .nav-links{display:flex}
+  .nav-links a{display:block;padding:13px 0;font-size:12.5px}
+  .brand img{width:200px;height:200px}
+  .nav.scrolled .brand img{width:130px;height:130px}
+  .brand-name{font-size:20px}
+  .nav.scrolled .brand-name{font-size:13px}
+  .hero{align-items:flex-start}
+  .hero-foot{position:static}
+  .hero .container{padding-top:280px;padding-bottom:90px}
+  .hero-foot span:nth-child(3){display:none}
+}
+@media (max-width:620px){
+  .section{padding:80px 0}
+  .container{padding:0 22px}
+  .brand img{width:150px;height:150px}
+  .nav.scrolled .brand img{width:104px;height:104px}
+  .brand-name{font-size:17px}
+  .nav.scrolled .brand-name{font-size:12px}
+  .brand-name span{font-size:11px}
+  .hero h1 br{display:none}
+  .hero-foot{display:none}
+  .hero .container{padding-top:205px;padding-bottom:70px}
+  .past-grid{grid-template-columns:1fr}
+  .past-list li{grid-template-columns:1fr;gap:6px}
+  .past-list .where{display:none}
+  .committee-grid{grid-template-columns:1fr;gap:40px}
+  .member-panel{padding:42px 34px}
+  .event-facts div{grid-template-columns:1fr;gap:4px}
+  .foot-top{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.stagger>*{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="HKSDSCB home">
+      <img src="./Hong Kong Society for Developmental Biology_files/logo.jpg" alt="HKSDSCB logo">
+      <span class="brand-name">HKSDSCB<span>Society · Hong Kong</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="mission.html">Mission</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="official-journal-of-isdb.html">Official Journal of ISDB</a></li>
+      <li><a href="./Hong Kong Society for Developmental Biology_files/hksdb_membership_registration_form_updated.docx" target="_blank">Join Us</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container">
+    <h1 data-fade style="animation-delay:.2s">The Hong Kong Society for <br>Developmental and <br>Stem Cell Biology</h1>
+    <p class="hero-tag" data-fade style="animation-delay:.4s">Linking Hong Kong Developmental and Stem Cell Biologists with the international community</p>
+    <div class="hero-ctas" data-fade style="animation-delay:.55s">
+      <a class="btn btn-solid" href="./Hong Kong Society for Developmental Biology_files/hksdb_membership_registration_form_updated.docx" target="_blank">Become a Member</a>
+      <a class="btn btn-ghost" href="#events">Upcoming Events</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="container">
+      <span>Developmental Biology</span>
+      <span>Genetics &amp; Genomics</span>
+      <span>Regenerative Medicine</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <p class="eyebrow">About Us</p>
+      <h2 class="section-title" style="margin-top:18px">A society built on<br>developmental science</h2>
+      <p class="lead">The Hong Kong Society for Developmental and Stem Cell Biology (HKSDSCB) fosters the advancement of developmental biology, genetics and genomics and its relevance to regenerative medicine and human congenital birth defects.</p>
+      <a class="btn btn-ghost" href="mission.html">Our Mission</a>
+    </div>
+    <div class="member-panel reveal" style="--d:.15s">
+      <h3>Become<br>a Member</h3>
+      <p>Download the registration form and join researchers and clinicians across Hong Kong.</p>
+      <a class="btn btn-light" href="./Hong Kong Society for Developmental Biology_files/hksdb_membership_registration_form_updated.docx" target="_blank">Join Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED EVENT ================= -->
+<section class="section section-alt" id="events">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Upcoming Events</p>
+      <h2 class="section-title">Lectures &amp;<br>Symposia</h2>
+    </div>
+    <div class="event-grid">
+      <a class="poster-wrap reveal" href="https://www.solarissymposium.org/" target="_blank" aria-label="Solaris Symposium 2027">
+        <img src="./Hong Kong Society for Developmental Biology_files/solaris-2027-poster.png" alt="Inaugural 2027 Solaris Symposium — Stem Cell Science and Regenerative Medicine">
+      </a>
+      <div class="reveal" style="--d:.15s">
+        <p class="event-sub">Inaugural 2027 Solaris Symposium</p>
+        <p class="event-org">Stem Cell Science and Regenerative Medicine · Organized by Prof. Rocky Tuan</p>
+        <p class="event-sub" style="font-size:16px;line-height:1.7;margin-bottom:30px">The symposium will take place from 14 to 17 January 2027 at the Grand Hyatt Hong Kong.</p>
+        <dl class="event-facts">
+          <div><dt>Registration</dt><dd>See the symposium website for registration details</dd></div>
+        </dl>
+        <div class="event-cta">
+          <a class="btn btn-solid" href="https://www.solarissymposium.org/" target="_blank">Register Now</a>
+          <a class="text-link" href="https://www.solarissymposium.org/" target="_blank">solarissymposium.org ↗</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--line);margin:88px 0"></div>
+    <div class="event-grid">
+      <a class="poster-panel reveal" href="https://www.apsscrm.org/index.html" target="_blank" aria-label="Asia Pacific Symposium on Stem Cells and Regenerative Medicine 2027">
+        <span class="kicker">APSSCRM 2027</span>
+        <span class="big">2–4<span>Apr 2027</span></span>
+        <span class="place">HKU · Hong Kong</span>
+      </a>
+      <div class="reveal" style="--d:.15s">
+        <p class="event-sub">Asia Pacific Symposium on Stem Cells and Regenerative Medicine: From Discovery to Therapy</p>
+        <p class="event-org">In collaboration with ISSCR · Co-chaired by Prof. Kathy Cheah and Prof. Pengtao Liu</p>
+        <p class="event-sub" style="font-size:16px;line-height:1.7;margin-bottom:30px">A follow-up to the ISSCR Annual Meeting 2025 in Hong Kong, bringing together stem cell researchers from across the Asia Pacific and beyond for plenary lectures, thematic sessions, posters and a special ISSCR session on public outreach and ethics.</p>
+        <dl class="event-facts">
+          <div><dt>Date</dt><dd><strong>2–4 April 2027</strong></dd></div>
+          <div><dt>Venue</dt><dd>Grand Hall, The University of Hong Kong</dd></div>
+          <div><dt>Abstracts</dt><dd>Submit by <strong>15 January 2027</strong></dd></div>
+          <div><dt>Registration</dt><dd>Presenter registration by <strong>26 February 2027</strong></dd></div>
+        </dl>
+        <div class="event-cta">
+          <a class="btn btn-solid" href="https://www.apsscrm.org/index.html" target="_blank">Symposium Website</a>
+          <a class="text-link" href="https://www.apsscrm.org/index.html" target="_blank">apsscrm.org ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PREVIOUS EVENTS ================= -->
+<section class="section">
+  <div class="container">
+    <div class="past-head reveal">
+      <div>
+        <p class="eyebrow">Previous Events</p>
+        <h2 class="section-title" style="margin-top:18px;font-size:clamp(28px,3.4vw,42px)">From past symposia</h2>
+      </div>
+      <a class="text-link" href="events.html">View all events</a>
+    </div>
+    <ul class="past-list stagger">
+      <li>
+        <span class="when">25 Nov 2026</span>
+        <span class="what">Mok Hing-Yiu Distinguished Visiting Professorship Public Lecture — What embryos teach us about cancer and other diseases</span>
+        <span class="where">HKU</span>
+      </li>
+      <li>
+        <span class="when">4–6 Dec 2026</span>
+        <span class="what">16th Guangzhou International Conference on Stem Cell and Regenerative Medicine</span>
+        <span class="where">Guangzhou</span>
+      </li>
+      <li>
+        <span class="when">4–5 Dec 2026</span>
+        <span class="what">Croucher Symposium on Stem Cells and Rare Neurological Diseases</span>
+        <span class="where">CUHK</span>
+      </li>
+    </ul>
+    <div class="past-grid stagger">
+      <figure>
+        <div class="frame"><img src="./Hong Kong Society for Developmental Biology_files/04-pi_orig.jpg" alt="Symposium lecture"></div>
+        <figcaption>Symposium lecture</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="./Hong Kong Society for Developmental Biology_files/dsc-4048_orig.jpg" alt="Speakers and organising committee"></div>
+        <figcaption>Speakers &amp; organising committee</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="./Hong Kong Society for Developmental Biology_files/05-sponsor_orig.jpg" alt="Poster session"></div>
+        <figcaption>Poster session</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMITTEE ================= -->
+<section class="section section-white" id="committee">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom:44px">
+      <p class="eyebrow">Executive Committee</p>
+    </div>
+    <div class="committee-grid stagger">
+      <a class="member" href="https://www.sbms.hku.hk/staff/martin-chi-hang-cheung" target="_blank">
+        <div class="ph"><img src="./Hong Kong Society for Developmental Biology_files/dr-martin-c-h-cheung_orig.jpg" alt="Professor Martin Cheung"></div>
+        <h4>Professor Martin Cheung</h4>
+        <p class="role">President</p>
+        <p class="uni">The University of Hong Kong</p>
+      </a>
+      <a class="member" href="https://www3.sbs.cuhk.edu.hk/en/our_people/prof-gao-bo/" target="_blank">
+        <div class="ph"><img src="./Hong Kong Society for Developmental Biology_files/prof-gao-bo.jpg" alt="Professor Bo Gao"></div>
+        <h4>Professor Bo Gao</h4>
+        <p class="role">Vice President</p>
+        <p class="uni">The Chinese University of Hong Kong</p>
+      </a>
+      <a class="member" href="https://life-sci.hkust.edu.hk/team/tom-hiu-tung-cheung/" target="_blank">
+        <div class="ph"><img src="./Hong Kong Society for Developmental Biology_files/prof-tom-cheung.jpg" alt="Professor Tom Cheung"></div>
+        <h4>Professor Tom Cheung</h4>
+        <p class="role">General Secretary</p>
+        <p class="uni">The Hong Kong University of Science and Technology</p>
+      </a>
+      <a class="member" href="https://www3.sbs.cuhk.edu.hk/en/our_people/prof-chan-wood-yee/" target="_blank">
+        <div class="ph"><img src="./Hong Kong Society for Developmental Biology_files/prof-chan-woody-800x800-orig_orig.jpg" alt="Professor Woody Chan"></div>
+        <h4>Professor Woody Chan</h4>
+        <p class="role">Meetings Secretary</p>
+        <p class="uni">The Chinese University of Hong Kong</p>
+      </a>
+      <a class="member" href="https://www.sbms.hku.hk/staff/mu-he" target="_blank">
+        <div class="ph"><img src="./Hong Kong Society for Developmental Biology_files/dr-he-mu300_orig.jpg" alt="Professor Mu He"></div>
+        <h4>Professor Mu He</h4>
+        <p class="role">Meetings Secretary</p>
+        <p class="uni">The University of Hong Kong</p>
+      </a>
+      <a class="member" href="https://www.polyu.edu.hk/hti/people/academic-staff/prof-ma-alvin-ch/" target="_blank">
+        <div class="ph"><img src="./Hong Kong Society for Developmental Biology_files/1_orig.jpg" alt="Professor Alvin Ma"></div>
+        <h4>Professor Alvin Ma</h4>
+        <p class="role">Activities Secretary</p>
+        <p class="uni">The Hong Kong Polytechnic University</p>
+      </a>
+      <a class="member" href="https://www.cityu.edu.hk/neuro/profile/kwokonlai.htm" target="_blank">
+        <div class="ph"><img src="./Hong Kong Society for Developmental Biology_files/kwokonlai_orig.jpg" alt="Professor Kwok On Lai"></div>
+        <h4>Professor Kwok On Lai</h4>
+        <p class="role">Membership Secretary</p>
+        <p class="uni">City University of Hong Kong</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">Contact Us</p>
+      <h2 class="section-title" style="margin-top:18px">Get in touch</h2>
+      <address class="address" style="font-style:normal">
+        <strong>Hong Kong Society for Developmental and Stem Cell Biology</strong><br>
+        School of Biomedical Sciences<br>
+        Li Ka Shing Faculty of Medicine<br>
+        The University of Hong Kong<br>
+        21 Sassoon Road<br>
+        Pokfulam, Hong Kong, China
+      </address>
+      <a class="mail" href="mailto:hksdscb@gmail.com">hksdscb@gmail.com</a>
+    </div>
+    <div class="map-frame reveal" style="--d:.15s">
+      <iframe title="Map of the University of Hong Kong, Pokfulam" src="https://www.google.com/maps?q=21+Sassoon+Road,+Pokfulam,+Hong+Kong&amp;z=16&amp;hl=en&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="./Hong Kong Society for Developmental Biology_files/logo.jpg" alt="HKSDSCB logo">
+        <p class="name">Hong Kong Society for Developmental<br>and Stem Cell Biology<span>HKSDSCB</span></p>
+      </div>
+      <ul class="foot-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="official-journal-of-isdb.html">Official Journal of ISDB</a></li>
+        <li><a href="./Hong Kong Society for Developmental Biology_files/hksdb_membership_registration_form_updated.docx" target="_blank">Join Us</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Hong Kong Society for Developmental and Stem Cell Biology. All rights reserved.</p>
+      <p>Pokfulam · Hong Kong</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav background on scroll
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>40);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+// Scroll reveal
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.14,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.stagger').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
